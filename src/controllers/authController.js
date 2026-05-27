@@ -4,11 +4,11 @@
 // Lista temporal de usuarios registrados (simula una base de datos)
 const usuarios = [];
 
-// Controlador para el registro de usuario
+// este es el controlador para el registro de usuario
 function register(req, res) {
   const { username, password } = req.body;
 
-  // Verificar si el usuario ya existe
+  // con esto se verifica si el usuario ya existe
   const existe = usuarios.find(u => u.username === username);
   if (existe) {
     return res.status(400).json({
@@ -17,7 +17,7 @@ function register(req, res) {
     });
   }
 
-  // Registrar el nuevo usuario
+  // Este es para registrar un nuevo usuario
   usuarios.push({ username, password });
   return res.json({
     message: "Registro exitoso",

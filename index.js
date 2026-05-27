@@ -1,25 +1,21 @@
-// Servidor principal del proyecto Eventpass API
-// Punto de entrada de la aplicación
-
+// Archivo principal del servidor Eventpass
 const express = require('express');
 const app = express();
 
-// Middleware para leer JSON en las peticiones
+// Permite recibir datos en formato JSON
 app.use(express.json());
 
-// Importar las rutas de autenticación
+// Importar rutas
 const authRoutes = require('./src/routes/authRoutes');
+const eventRoutes = require('./src/routes/eventRoutes');
+const ticketRoutes = require('./src/routes/ticketRoutes');
 
-// Definir el prefijo de las rutas
-app.use('/api', authRoutes);
+// Usar rutas
+app.use('/api/auth', authRoutes);
+app.use('/api/events', eventRoutes);
+app.use('/api/tickets', ticketRoutes);
 
-// Ruta principal de bienvenida
-app.get('/', (req, res) => {
-  res.json({ message: 'Bienvenido a la API de Eventpass' });
-});
-
-// Iniciar el servidor en el puerto 3000
-const PORT = 3000;
-app.listen(PORT, () => {
-  console.log(`Servidor Eventpass API corriendo en http://localhost:${PORT}`);
+// Iniciar servidor
+app.listen(3000, () => {
+  console.log('Servidor Eventpass API corriendo en http://localhost:3000');
 });
